@@ -1,7 +1,7 @@
 #!/bin/bash -i
 #Set shell to interactive because certain things won't work otherwise
 
-tempDir = $(mktemp -d)
+tempDir=$(mktemp -d)
 trap 'rm -rf "$tempDir"' EXIT
 
 if command -v apt >/dev/null 2>&1; then 
