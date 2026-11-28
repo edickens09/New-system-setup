@@ -1,6 +1,6 @@
 #!/bin/bash -i
 
-if ! command flatpak >/dev/null 2>&1; then
+if ! command -v flatpak >/dev/null 2>&1; then
 
     #apt install
     if command -v apt >/dev/null 2>&1; then
@@ -14,7 +14,7 @@ if ! command flatpak >/dev/null 2>&1; then
 fi
 
 #flathub repository install
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 #Install Discord
 flatpak install --user -y --noninteractive flathub com.discordapp.Discord

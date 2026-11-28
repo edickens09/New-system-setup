@@ -7,7 +7,7 @@ sudo apt purge snapd -y
 sudo apt-mark hold snapd
 
 #removal of snap directories
-rm -rf ~/snap/
+sudo rm -rf ~/snap/
 
 #Prevent installation of snap with apt
 sudo cat <<EOF | sudo tee /etc/apt/preferences.d/nosnap.pref
@@ -17,7 +17,7 @@ Pin-Priority: -10
 EOF
 
 #removal of any left over snap directories
-rm -rf ~/snap
-rm -rf /snap
-rm -rf /var/snap
-rm -rf /var/lib/snapd
+sudo rm -rf ~/snap
+sudo rm -rf /snap
+sudo rm -rf /var/snap
+sudo rm -rf /var/lib/snapd

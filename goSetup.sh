@@ -12,20 +12,26 @@ fi
 
 #making sure go c compilers are set to zig
 
-zigcompilerc=$(go env CC | head -n 1)
-zigcompilercpp=$(go env CXX | head -n 1)
+if command -v go; then
+    
+    zigcompilerc=$(go env CC | head -n 1)
+    zigcompilercpp=$(go env CXX | head -n 1)
 
-if [[ "$zigcompilerc" != "zig cc" ]]; then
+    if [[ "$zigcompilerc" != "zig cc" ]]; then
 
-    go env -w CC="zig cc"
-else
-    echo "C already set"
-fi
+        go env -w CC="zig cc"
+    else
+        echo "C already set"
+    fi
 
-if [[ "$zigcompilercpp" != "zig c++" ]]; then
+    if [[ "$zigcompilercpp" != "zig c++" ]]; then
 
-    go env -w CXX="zig c++"
+        go env -w CXX="zig c++"
+    else 
+        echo "C++ already set"
+    fi
+
 else 
-    echo "C++ already set"
+    echo "Go not installed"
 fi
 

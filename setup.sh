@@ -12,8 +12,8 @@ if command -v apt >/dev/null 2>&1; then
     sudo apt-get upgrade -y
 
 #uninstall Firefox Browser
-    sudo apt-get purge firefox
-    sudo rm -Rf /etc/firefox/
+    sudo apt-get purge firefox -y
+    sudo rm -Rf /etc/firefox/ 
     sudo rm -rf ~/.mozilla/firefox
 
     #removal of snap
@@ -33,8 +33,8 @@ if command -v dnf >/dev/null 2>&1; then
     sudo dnf upgrade -y
 
     #uninstall Firefox Browser
-    sudo dnf remove firefox
-    sudo dnf -Rf /etc/firefox
+    sudo dnf remove firefox -y
+    sudo rm -Rf /etc/firefox
     rm -rf ~/.mozilla/firefox
 
     curl -sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/cosmicSetup.sh -o "$tempDir/cosmicSetup.sh"
