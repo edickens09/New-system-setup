@@ -11,7 +11,7 @@ if command -v apt >/dev/null 2>&1; then
     sudo apt-get update
     sudo apt-get upgrade -y
 
-#unistall Firefox Browswer
+#uninstall Firefox Browser
     sudo apt-get purge firefox
     sudo rm -Rf /etc/firefox/
     sudo rm -rf ~/.mozilla/firefox
@@ -19,7 +19,7 @@ if command -v apt >/dev/null 2>&1; then
     #removal of snap
     curl -sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/snapRemove.sh -o "$tempDir/snapRemove.sh"
 
-    if [ -s "$tempDir/snapRemove.sh"]; then
+    if [ -s "$tempDir/snapRemove.sh" ]; then
         source "$tempDir/snapRemove.sh"
     else
         echo "Download failed snap removal"
@@ -37,7 +37,7 @@ if command -v dnf >/dev/null 2>&1; then
     sudo dnf -Rf /etc/firefox
     rm -rf ~/.mozilla/firefox
 
-    curl --sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/cosmicSetup.sh -o "$tempDir/cosmicSetup.sh" 
+    curl -sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/cosmicSetup.sh -o "$tempDir/cosmicSetup.sh"
 
     if [ -s "$tempDir/cosmicSetup.sh" ]; then
         source "$tempDir/cosmicSetup.sh"
@@ -48,7 +48,7 @@ if command -v dnf >/dev/null 2>&1; then
     fi
 fi
 
-#install ranger cli file mangaer
+#install ranger cli file manager
 curl -sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/ranger.sh -o "$tempDir/ranger.sh"
 
 if [ -s "$tempDir/ranger.sh" ]; then
@@ -67,6 +67,8 @@ if [ -s "$tempDir/zoxide.sh" ]; then
 else
     echo "Download failed zoxide"
 
+fi
+
 #Install Go
 curl -sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/goSetup.sh -o "$tempDir/goSetup.sh"
 
@@ -77,7 +79,7 @@ else
 fi
 
 # install and setup docker
-curl -sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/dockerInstallPop.sh -o "$tempDir/dockerInstall.sh"
+curl -sSfL https://raw.githubusercontent.com/edickens09/New-system-setup/main/dockerInstall.sh -o "$tempDir/dockerInstall.sh"
 if [ -s "$tempDir/dockerInstall.sh" ]; then
     source "$tempDir/dockerInstall.sh"
 else
@@ -124,7 +126,7 @@ fi
 mkdir -p ~/Workspace/Github/edickens09
 mkdir -p ~/Workspace/Gitea/eric
 
-#sourceing the new .bashrc to have new command take effect
+#sourcing the new .bashrc to have new command take effect
 source ~/.bashrc
 
 if command -v apt >/dev/null 2>&1; then

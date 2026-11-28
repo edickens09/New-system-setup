@@ -12,7 +12,7 @@ if ! command nvim >/dev/null 2>&1; then
         #add to .bashrc
         echo 'export PATH=$PATH:/opt/nvim-linux-x86_64/bin' >> ~/.bashrc
         echo 'alias vim="nvim"' >> ~/.bashrc
-        echo 'export EDITOR=/opt/nvm-linux-x86_64/bin/nvim' >> ~/.bashrc
+        echo 'export EDITOR=/opt/nvim-linux-x86_64/bin/nvim' >> ~/.bashrc
     fi
 
     #dnf install

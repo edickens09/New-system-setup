@@ -8,7 +8,7 @@ if ! command flatpak >/dev/null 2>&1; then
     fi
 
     #dnf install
-    if command -v dnf >/dev/nul 2>&1; then
+    if command -v dnf >/dev/null 2>&1; then
         sudo dnf install flatpak -y
     fi
 fi
@@ -19,7 +19,7 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 #Install Discord
 flatpak install --user -y --noninteractive flathub com.discordapp.Discord
 
-#Insall Obsidian
+#Install Obsidian
 flatpak install --user -y --noninteractive flathub md.obsidian.Obsidian
 
 #Install Spotify

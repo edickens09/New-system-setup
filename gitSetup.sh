@@ -8,7 +8,7 @@ if ! command git >/dev/null 2>&1; then
         #install git
         sudo apt-get install git-all -y
 
-        #This doens't work on PopOS currently
+        #This doesn't work on PopOS currently
         #install git credential manager
         #curl -L https://aka.ms/gcm/linux-install-source.sh | sh
         #git-credential-manager configure

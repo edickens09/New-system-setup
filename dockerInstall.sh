@@ -17,7 +17,7 @@ if command -v apt >/dev/null 2>&1; then
     # Add the repository to Apt sources:
     echo \
         #debian install needs split install
-        #"deb [arch=$(dpkg --pring-architecture) signed-by=etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian \"
+        #"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian \"
       "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
       $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
       sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
@@ -32,7 +32,7 @@ fi
 if command -v dnf >/dev/null 2>&1; then
 
     #remove old version of docker package
-    pkgs = (docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-selinux docker-engine-selinux docker-engine)    
+    pkgs=(docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-selinux docker-engine-selinux docker-engine)    
     sudo dnf remove "${pkgs[@]}"
 
     #add docker repo and install docker
